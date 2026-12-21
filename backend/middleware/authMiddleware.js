@@ -22,35 +22,20 @@ export const protect = async (req, res, next) => {
     });
   }
   try {
-    const knownSecrets = [
-      process.env.JWT_SECRET,
-      'supersecret_premium_store_jwt_key_2026',
-      'your_jwt_secret_key_here',
-      'secret123',
-      'secret',
-      'jwt_secret',
-      'premium_store_jwt_secret',
-    ].filter(Boolean);
+    const secret =
+      process.env.JWT_SECRET ||
+      (process.env.NODE_ENV !== 'production'
+        ? 'supersecret_premium_store_jwt_key_2026'
+        : null);
 
-    let decoded = null;
-    let lastError = null;
-
-    for (const sec of knownSecrets) {
-      try {
-        decoded = jwt.verify(token, sec);
-        if (decoded) break;
-      } catch (err) {
-        lastError = err;
-      }
-    }
-
-    if (!decoded) {
-      return res.status(401).json({
+    if (!secret) {
+      return res.status(500).json({
         success: false,
-        message: 'Invalid or expired authorization token.',
-        error: lastError?.message,
+        message: 'Server configuration error: JWT_SECRET is not set.',
       });
     }
+
+    const decoded = jwt.verify(token, secret);
 
     // Fetch user from DB (excluding password)
     let user = await User.findById(decoded.id).select('-password');
