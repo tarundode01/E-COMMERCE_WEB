@@ -5,7 +5,7 @@ import { products as localFallbackProducts, fallbackCategories } from '../data/p
 const API_BASE_URL =
   import.meta.env.VITE_API_URL ||
   (import.meta.env.PROD
-    ? 'https://e-commerce-web-azure-nine.vercel.app'
+    ? 'https://e-commerce-web-eqst.onrender.com'
     : 'http://localhost:5000');
 
 const api = axios.create({
