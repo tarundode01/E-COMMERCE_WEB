@@ -581,6 +581,7 @@ export default function AdminProducts() {
       activePage="products"
       title="Product Catalog Management"
       subtitle="Connected to live MongoDB backend via /api/products"
+      stackActionsOnSmallScreens
       actions={
         <div className="flex items-center gap-2">
           {/* Refresh Live Data Button */}
@@ -600,9 +601,11 @@ export default function AdminProducts() {
             size="sm"
             icon={Plus}
             onClick={handleOpenAddModal}
-            className="text-xs !bg-brand-accent hover:!bg-brand-accent-hover text-brand-black font-bold shadow-xs cursor-pointer"
+            className="text-xs !px-2.5 sm:!px-3 !bg-brand-accent hover:!bg-brand-accent-hover text-brand-black font-bold shadow-xs cursor-pointer"
+            title="Add Product"
           >
-            Add Product
+            <span className="hidden sm:inline">Add Product</span>
+            <span className="sm:hidden">Add</span>
           </Button>
         </div>
       }
@@ -763,7 +766,7 @@ export default function AdminProducts() {
       {/* ========================================================================= */}
       <div className="bg-brand-surface border border-brand-border/70 rounded-xl p-4 sm:p-5 shadow-xs space-y-3 sm:space-y-0 sm:flex sm:items-center sm:justify-between gap-4 text-left">
         {/* Left: Search input */}
-        <div className="flex-1 max-w-md">
+        <div className="w-full min-w-0 flex-1 sm:max-w-md">
           <Input
             type="search"
             placeholder="Search live products by title or description..."
@@ -775,9 +778,9 @@ export default function AdminProducts() {
         </div>
 
         {/* Right: Category, Stock Filter & Action */}
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="grid w-full grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:w-auto">
           {/* Category Dropdown */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex min-w-0 items-center gap-1.5">
             <label htmlFor="categoryFilter" className="text-xs text-brand-muted font-medium shrink-0">
               Category:
             </label>
@@ -785,7 +788,7 @@ export default function AdminProducts() {
               id="categoryFilter"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="bg-brand-offwhite border border-brand-border text-xs px-2.5 py-2 rounded-md focus:outline-none cursor-pointer"
+              className="min-w-0 flex-1 bg-brand-offwhite border border-brand-border text-xs px-2.5 py-2 rounded-md focus:outline-none cursor-pointer sm:flex-none"
             >
               <option value="All">All Categories ({productsList.length})</option>
               {availableCategories.map((cat) => (
@@ -797,7 +800,7 @@ export default function AdminProducts() {
           </div>
 
           {/* Stock Filter Dropdown */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex min-w-0 items-center gap-1.5">
             <label htmlFor="stockFilter" className="text-xs text-brand-muted font-medium shrink-0">
               Stock:
             </label>
@@ -805,7 +808,7 @@ export default function AdminProducts() {
               id="stockFilter"
               value={stockFilter}
               onChange={(e) => setStockFilter(e.target.value)}
-              className="bg-brand-offwhite border border-brand-border text-xs px-2.5 py-2 rounded-md focus:outline-none cursor-pointer"
+              className="min-w-0 flex-1 bg-brand-offwhite border border-brand-border text-xs px-2.5 py-2 rounded-md focus:outline-none cursor-pointer sm:flex-none"
             >
               <option value="All">All Stock Levels</option>
               <option value="in_stock">In Stock (&gt; 5)</option>
@@ -837,7 +840,7 @@ export default function AdminProducts() {
             size="sm"
             icon={Plus}
             onClick={handleOpenAddModal}
-            className="text-xs !bg-brand-black hover:!bg-brand-charcoal text-white cursor-pointer ml-auto sm:ml-0"
+            className="w-full justify-center text-xs !bg-brand-black hover:!bg-brand-charcoal text-white cursor-pointer sm:w-auto sm:ml-0"
           >
             Add Product
           </Button>
@@ -849,7 +852,7 @@ export default function AdminProducts() {
       {/* ========================================================================= */}
       <div className="bg-brand-surface border border-brand-border/70 rounded-xl shadow-xs overflow-hidden text-left">
         {/* Table Readout Header */}
-        <div className="p-4 sm:px-6 py-3.5 border-b border-brand-border/60 flex items-center justify-between text-xs text-brand-muted">
+        <div className="p-4 sm:px-6 py-3.5 border-b border-brand-border/60 flex flex-col gap-2 text-xs text-brand-muted sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <span>
               Showing <strong className="text-brand-black font-semibold">{filteredProducts.length}</strong> of{' '}
@@ -879,7 +882,7 @@ export default function AdminProducts() {
         </div>
 
         {/* Responsive Table */}
-        <div className="overflow-x-auto">
+        <div className="hidden lg:block overflow-x-auto">
           <table className="w-full text-left text-xs whitespace-nowrap">
             <thead className="bg-brand-offwhite/80 border-b border-brand-border/60 text-[11px] uppercase tracking-wider text-brand-muted font-semibold">
               <tr>
@@ -1089,9 +1092,117 @@ export default function AdminProducts() {
           </table>
         </div>
 
+        {/* Responsive product cards keep product details and actions visible on phones. */}
+        <div className="lg:hidden divide-y divide-brand-border/60">
+          {isLoading && productsList.length === 0 ? (
+            <div className="p-4 space-y-3">
+              {[...Array(5)].map((_, i) => (
+                <div key={i} className="rounded-2xl border border-brand-border/60 p-4 flex items-center gap-3">
+                  <Shimmer className="h-12 w-12 rounded-xl shrink-0" />
+                  <div className="min-w-0 flex-1 space-y-2"><Shimmer className="h-3.5 w-36 max-w-full rounded" /><Shimmer className="h-3 w-24 rounded" /></div>
+                </div>
+              ))}
+            </div>
+          ) : filteredProducts.length === 0 ? (
+            <div className="px-4 py-10 text-center text-brand-muted">
+              <Package size={34} className="mx-auto mb-2 text-brand-border" />
+              <p className="text-sm font-semibold text-brand-charcoal">
+                {productsList.length === 0 ? 'No products found in the database.' : 'No products match your filters.'}
+              </p>
+              <p className="mx-auto mt-1 max-w-sm text-xs">
+                {productsList.length === 0
+                  ? 'Add a product to create your first catalog item.'
+                  : 'Try changing your search, category, or stock filters.'}
+              </p>
+              {productsList.length === 0 ? (
+                <Button variant="primary" size="sm" icon={Plus} onClick={handleOpenAddModal} className="mt-4 text-xs !bg-brand-black text-white">
+                  Add First Product
+                </Button>
+              ) : (
+                <Button variant="outline" size="sm" onClick={() => { setSearchQuery(''); setSelectedCategory('All'); setStockFilter('All'); }} className="mt-4 text-xs">
+                  Clear Filters
+                </Button>
+              )}
+            </div>
+          ) : (
+            filteredProducts.map((product) => {
+              const targetId = product.id || product._id;
+              const stock = Number(product.stock) || 0;
+              const isOutOfStock = stock === 0;
+              const isLowStock = stock > 0 && stock <= 5;
+              const stockStyle = isOutOfStock
+                ? 'bg-rose-50 text-rose-800 border-rose-200'
+                : isLowStock
+                ? 'bg-amber-50 text-amber-800 border-amber-200'
+                : 'bg-emerald-50 text-emerald-800 border-emerald-200';
+
+              return (
+                <article key={targetId} className="p-3.5 sm:p-4">
+                  <div className="rounded-2xl border border-brand-border/70 bg-gradient-to-br from-brand-surface to-brand-offwhite/70 p-3.5 shadow-2xs sm:p-4">
+                    <div className="flex min-w-0 items-start gap-3">
+                      <img
+                        src={resolveAdminThumbnail(product)}
+                        alt={product.name || 'Product'}
+                        className="h-16 w-16 shrink-0 rounded-xl border border-brand-border/70 bg-brand-cream/50 object-cover sm:h-20 sm:w-20"
+                        onError={(e) => { e.target.src = watchImg; }}
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="break-words text-sm font-semibold leading-snug text-brand-black sm:text-base">{product.name}</p>
+                        <span className="mt-1.5 inline-flex max-w-full rounded-md border border-brand-border/60 bg-brand-cream/70 px-2 py-1 text-[10px] font-medium text-brand-charcoal">
+                          <span className="truncate">{product.category || 'Uncategorized'}</span>
+                        </span>
+                        <p className="mt-1.5 break-all font-mono text-[9px] leading-relaxed text-brand-muted">ID: {targetId}</p>
+                      </div>
+                    </div>
+
+                    <div className="mt-3 grid grid-cols-2 gap-3 border-t border-brand-border/60 pt-3">
+                      <div className="min-w-0">
+                        <p className="text-[9px] font-semibold uppercase tracking-wider text-brand-muted">Price</p>
+                        <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5">
+                          <span className="font-serif text-sm font-bold text-brand-black">${Number(product.price || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                          {product.originalPrice && <span className="text-[10px] text-brand-muted line-through">${Number(product.originalPrice).toLocaleString()}</span>}
+                        </div>
+                      </div>
+                      <div className="min-w-0 text-right">
+                        <p className="text-[9px] font-semibold uppercase tracking-wider text-brand-muted">Inventory</p>
+                        <span className={`mt-0.5 inline-flex max-w-full items-center rounded-full border px-2 py-1 text-[9px] font-semibold ${stockStyle}`}>
+                          <span className="truncate">{isOutOfStock ? 'Out of Stock' : isLowStock ? 'Low Stock' : 'In Stock'} · {stock}</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    {product.createdAt && (
+                      <p className="mt-2 text-[10px] text-brand-muted">Added {new Date(product.createdAt).toLocaleDateString()}</p>
+                    )}
+
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleOpenEditModal(product)}
+                        className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-brand-border bg-brand-surface px-3 py-2 text-xs font-semibold text-brand-charcoal transition-colors hover:border-brand-accent hover:bg-brand-cream/50 focus:outline-none focus:ring-2 focus:ring-brand-accent/40"
+                        aria-label={`Edit ${product.name}`}
+                      >
+                        <Pencil size={14} /> Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handlePromptDelete(product)}
+                        className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50/70 px-3 py-2 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-400/30"
+                        aria-label={`Delete ${product.name}`}
+                      >
+                        <Trash2 size={14} /> Delete
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })
+          )}
+        </div>
+
         {/* Table Footer */}
-        <div className="p-4 bg-brand-offwhite/40 border-t border-brand-border/60 flex items-center justify-between text-xs text-brand-muted">
-          <span>Backend Connected: {import.meta.env.VITE_API_URL || 'http://localhost:5000'}</span>
+        <div className="p-4 bg-brand-offwhite/40 border-t border-brand-border/60 flex flex-col gap-1.5 text-xs text-brand-muted sm:flex-row sm:items-center sm:justify-between">
+          <span className="break-all">Backend Connected: {import.meta.env.VITE_API_URL || 'http://localhost:5000'}</span>
           <span>Live Mongoose Product Collection</span>
         </div>
       </div>

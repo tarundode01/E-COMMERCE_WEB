@@ -28,7 +28,7 @@ import {
 import AdminLayout from '../components/AdminLayout';
 import Button from '../components/Button';
 import Input from '../components/Input';
-import { TableSkeleton } from '../components/ShimmerLoader';
+import { Shimmer, TableSkeleton } from '../components/ShimmerLoader';
 import { customerService } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
@@ -369,7 +369,7 @@ export default function AdminCustomers() {
           <div className="bg-brand-surface border border-brand-border/70 rounded-2xl p-5 shadow-xs space-y-4">
             <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
               {/* Search Bar */}
-              <div className="relative flex-1">
+              <div className="relative w-full min-w-0 flex-1">
                 <Input
                   type="text"
                   placeholder="Search by Customer Name, Email, or Mobile Phone..."
@@ -390,37 +390,39 @@ export default function AdminCustomers() {
               </div>
 
               {/* Sort & Page Size Controls */}
-              <div className="flex items-center gap-3 shrink-0">
-                <div className="flex items-center gap-1.5 text-xs text-brand-muted font-medium">
-                  <SlidersHorizontal size={14} className="text-brand-accent" />
-                  <span>Sort:</span>
-                </div>
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-brand-offwhite border border-brand-border text-xs font-semibold text-brand-black px-3 py-2 rounded-lg focus:outline-none focus:ring-1 focus:ring-brand-black cursor-pointer"
-                >
-                  <option value="newest">Newest Patrons First</option>
-                  <option value="oldest">Oldest Patrons First</option>
-                  <option value="name">Alphabetical (A-Z)</option>
-                </select>
+              <div className="grid w-full min-w-0 grid-cols-2 gap-2 sm:flex md:w-auto md:shrink-0 md:items-center md:gap-3">
+                <label className="flex min-w-0 flex-col gap-1 text-[10px] font-medium text-brand-muted sm:flex-row sm:items-center sm:gap-1.5 sm:text-xs">
+                  <span className="inline-flex items-center gap-1.5 shrink-0"><SlidersHorizontal size={13} className="text-brand-accent" />Sort</span>
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value)}
+                    className="w-full min-w-0 bg-brand-offwhite border border-brand-border text-[10px] sm:text-xs font-semibold text-brand-black px-2 py-2 rounded-lg focus:outline-none focus:ring-1 focus:ring-brand-black cursor-pointer"
+                  >
+                    <option value="newest">Newest Patrons First</option>
+                    <option value="oldest">Oldest Patrons First</option>
+                    <option value="name">Alphabetical (A-Z)</option>
+                  </select>
+                </label>
 
-                <select
-                  value={pageSize}
-                  onChange={(e) => handlePageSizeChange(Number(e.target.value))}
-                  className="bg-brand-offwhite border border-brand-border text-xs font-semibold text-brand-black px-2.5 py-2 rounded-lg focus:outline-none cursor-pointer"
-                  title="Items per page"
-                >
-                  <option value={5}>5 / page</option>
-                  <option value={8}>8 / page</option>
-                  <option value={15}>15 / page</option>
-                  <option value={25}>25 / page</option>
-                </select>
+                <label className="flex min-w-0 flex-col gap-1 text-[10px] font-medium text-brand-muted sm:flex-row sm:items-center sm:gap-1.5 sm:text-xs">
+                  <span className="shrink-0">Per page</span>
+                  <select
+                    value={pageSize}
+                    onChange={(e) => handlePageSizeChange(Number(e.target.value))}
+                    className="w-full min-w-0 bg-brand-offwhite border border-brand-border text-[10px] sm:text-xs font-semibold text-brand-black px-2 py-2 rounded-lg focus:outline-none cursor-pointer"
+                    title="Items per page"
+                  >
+                    <option value={5}>5 / page</option>
+                    <option value={8}>8 / page</option>
+                    <option value={15}>15 / page</option>
+                    <option value={25}>25 / page</option>
+                  </select>
+                </label>
               </div>
             </div>
 
             {/* Role Filter Tabs */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 border-t border-brand-border/50 text-xs">
+            <div className="grid grid-cols-2 gap-2 pb-1 pt-2 border-t border-brand-border/50 text-xs sm:flex sm:flex-wrap sm:items-center">
               {[
                 { id: 'All', label: 'All Accounts', count: roleCounts.All },
                 { id: 'user', label: 'Clients / Shoppers', count: roleCounts.user },
@@ -430,7 +432,7 @@ export default function AdminCustomers() {
                   key={tab.id}
                   type="button"
                   onClick={() => handleRoleChange(tab.id)}
-                  className={`px-3.5 py-1.5 rounded-lg font-semibold tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+                  className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[9px] sm:text-xs font-semibold tracking-wider uppercase leading-tight transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap flex items-center justify-center gap-1.5 ${
                     roleFilter === tab.id
                       ? 'bg-brand-black text-white shadow-xs'
                       : 'bg-brand-offwhite text-brand-charcoal border border-brand-border hover:bg-brand-cream/60'
@@ -462,7 +464,17 @@ export default function AdminCustomers() {
                   Accessing Clientele Registry...
                 </span>
               </div>
-              <TableSkeleton rows={5} cols={5} />
+              <div className="hidden 2xl:block">
+                <TableSkeleton rows={5} cols={5} />
+              </div>
+              <div className="2xl:hidden space-y-3">
+                {[...Array(4)].map((_, i) => (
+                  <div key={i} className="rounded-2xl border border-brand-border/60 bg-brand-surface p-4 flex items-center gap-3">
+                    <Shimmer className="h-10 w-10 rounded-full shrink-0" />
+                    <div className="min-w-0 flex-1 space-y-2"><Shimmer className="h-3.5 w-36 max-w-full rounded" /><Shimmer className="h-3 w-48 max-w-full rounded" /></div>
+                  </div>
+                ))}
+              </div>
             </div>
           ) : customers.length === 0 ? (
             /* Clean Empty State (Zero Fake/Mock Customers Displayed) */
@@ -491,7 +503,7 @@ export default function AdminCustomers() {
             </div>
           ) : (
             <div className="bg-brand-surface border border-brand-border/70 rounded-2xl shadow-xs overflow-hidden">
-              <div className="overflow-x-auto">
+              <div className="hidden 2xl:block overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs sm:text-sm">
                   <thead>
                     <tr className="bg-brand-offwhite/80 border-b border-brand-border/70 text-[11px] uppercase tracking-wider font-semibold text-brand-muted">
@@ -626,6 +638,95 @@ export default function AdminCustomers() {
                 </table>
               </div>
 
+              {/* Client cards present the complete dossier without horizontal scrolling on compact screens. */}
+              <div className="2xl:hidden divide-y divide-brand-border/60">
+                {customers.map((cust) => {
+                  const customerId = cust.id || cust._id || cust.email;
+                  const regDate = cust.createdAt
+                    ? new Date(cust.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+                    : 'Verified Member';
+                  const initials = cust.name
+                    ? cust.name.split(' ').map((n) => n[0]).slice(0, 2).join('').toUpperCase()
+                    : 'U';
+                  const emailFieldId = `email-${cust.id || cust._id}`;
+                  const phoneFieldId = `phone-${cust.id || cust._id}`;
+
+                  return (
+                    <article key={customerId} className="p-3.5 sm:p-4">
+                      <div className="rounded-2xl border border-brand-border/70 bg-gradient-to-br from-brand-surface to-brand-offwhite/70 p-4 shadow-2xs">
+                        <div className="flex min-w-0 items-start gap-3">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-border bg-brand-cream font-serif text-sm font-bold text-brand-black">
+                            {initials}
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-start justify-between gap-2">
+                              <div className="min-w-0">
+                                <h3 className="break-words text-sm font-bold text-brand-black">{cust.name || 'Valued Patron'}</h3>
+                                <p className="mt-0.5 font-mono text-[10px] text-brand-muted">ID: #{String(cust.id || cust._id || '').slice(-6) || 'CL-USER'}</p>
+                              </div>
+                              <CustomerStatusBadge role={cust.role} />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="mt-3 space-y-2 border-t border-brand-border/60 pt-3">
+                          <div className="flex min-w-0 items-start gap-2 text-xs text-brand-charcoal">
+                            <Mail size={13} className="mt-0.5 shrink-0 text-brand-muted" />
+                            <span className="min-w-0 flex-1 break-all">{cust.email || 'No email provided'}</span>
+                            {cust.email && (
+                              <button
+                                type="button"
+                                onClick={() => handleCopy(cust.email, emailFieldId)}
+                                className="shrink-0 rounded-md p-1 text-brand-muted hover:bg-brand-cream hover:text-brand-black"
+                                aria-label="Copy email"
+                              >
+                                {copiedField === emailFieldId ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
+                              </button>
+                            )}
+                          </div>
+                          {cust.mobile && (
+                            <div className="flex min-w-0 items-center gap-2 text-xs text-brand-muted">
+                              <Phone size={13} className="shrink-0" />
+                              <span className="min-w-0 flex-1 break-words font-mono">{formatMobile(cust.mobile)}</span>
+                              <button
+                                type="button"
+                                onClick={() => handleCopy(cust.mobile, phoneFieldId)}
+                                className="shrink-0 rounded-md p-1 text-brand-muted hover:bg-brand-cream hover:text-brand-black"
+                                aria-label="Copy phone number"
+                              >
+                                {copiedField === phoneFieldId ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
+                              </button>
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="mt-3 grid grid-cols-2 gap-3 border-t border-brand-border/60 pt-3">
+                          <div className="min-w-0">
+                            <p className="text-[9px] font-semibold uppercase tracking-wider text-brand-muted">Registered</p>
+                            <p className="mt-0.5 flex items-center gap-1.5 text-xs text-brand-charcoal"><Calendar size={12} className="shrink-0 text-brand-accent" />{regDate}</p>
+                          </div>
+                          <div className="min-w-0 text-right">
+                            <p className="text-[9px] font-semibold uppercase tracking-wider text-brand-muted">Acquisitions</p>
+                            <p className="mt-0.5 text-xs font-semibold text-brand-black">{formatOrderCount(cust.orderCount)}</p>
+                            {cust.totalSpend > 0 && <p className="mt-0.5 text-[10px] text-brand-muted">Value: {formatCurrency(cust.totalSpend)}</p>}
+                          </div>
+                        </div>
+
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handleOpenCustomerModal(cust)}
+                          icon={Eye}
+                          className="mt-3 w-full justify-center hover:border-brand-black"
+                        >
+                          View Client Dossier
+                        </Button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
               {/* Table Footer with Server-Side Pagination Controls */}
               <div className="p-4 bg-brand-offwhite/40 border-t border-brand-border/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-brand-muted">
                 <div>
@@ -644,7 +745,7 @@ export default function AdminCustomers() {
 
                 {/* Pagination Buttons */}
                 {totalPages > 1 && (
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex max-w-full items-center gap-1.5 overflow-x-auto">
                     <button
                       type="button"
                       onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}

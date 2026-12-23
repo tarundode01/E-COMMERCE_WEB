@@ -140,7 +140,7 @@ export default function Navbar({ cartCount: propCartCount }) {
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 -ml-1 text-[#2D2115] hover:text-[#B4842E] transition-colors focus:outline-none cursor-pointer rounded-xl hover:bg-[#E7D4B0]/50 md:hidden shrink-0"
+              className="p-2 -ml-1 text-[#2D2115] hover:text-[#B4842E] transition-colors focus:outline-none cursor-pointer rounded-xl hover:bg-[#E7D4B0]/50 lg:hidden shrink-0"
               aria-label="Toggle Navigation Menu"
             >
               {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -170,7 +170,7 @@ export default function Navbar({ cartCount: propCartCount }) {
           </div>
 
           {/* Primary Shopper Navigation Links (Home, Shop, New Arrivals, Categories, Trending) */}
-          <nav className="hidden md:flex items-center space-x-6 lg:space-x-8">
+          <nav className="hidden lg:flex items-center space-x-6 lg:space-x-8">
             {/* 1. Home */}
             <SafeLink
               to="/"
@@ -687,7 +687,7 @@ export default function Navbar({ cartCount: propCartCount }) {
 
       {/* Mobile Luxury Off-Canvas Slide Drawer & Backdrop */}
       {isMobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 z-50 flex">
+        <div className="lg:hidden fixed inset-0 z-50 flex">
           {/* Backdrop Blur Overlay */}
           <div
             className="fixed inset-0 bg-[#1A140E]/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-300"

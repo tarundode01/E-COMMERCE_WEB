@@ -475,8 +475,9 @@ export default function AdminSettings() {
       activePage="settings"
       title="Store Settings & Governance"
       subtitle="Configure luxury brand profile, concierge channels, logistics rates, and order lifecycle rules"
+      stackActionsOnSmallScreens
       actions={
-        <div className="flex items-center gap-2">
+        <div className="flex w-full flex-wrap items-center justify-end gap-2 xl:w-auto">
           {/* Unsaved Edits Badge */}
           {isDirty && (
             <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
@@ -559,14 +560,14 @@ export default function AdminSettings() {
       ) : (
         <form onSubmit={handleSave} className="space-y-6 text-left">
           {/* Connection Telemetry Banner */}
-          <div className="p-3.5 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-900 flex items-center justify-between text-xs">
-            <div className="flex items-center gap-2">
+          <div className="p-3.5 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-900 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex min-w-0 flex-1 items-center gap-2">
               <CheckCircle2 size={16} className="text-emerald-700 shrink-0" />
-              <span className="font-medium">
-                Connected to Store Settings API (<code className="font-mono">/api/admin/settings</code>)
+              <span className="min-w-0 break-words font-medium">
+                Connected to Store Settings API (<code className="font-mono break-all">/api/admin/settings</code>)
               </span>
             </div>
-            <Badge variant="accent" size="sm" className="bg-emerald-100 text-emerald-900 border-emerald-300">
+            <Badge variant="accent" size="sm" className="max-w-full bg-emerald-100 text-emerald-900 border-emerald-300">
               Database Synchronized
             </Badge>
           </div>
@@ -637,7 +638,7 @@ export default function AdminSettings() {
           {/* ========================================================================= */}
           {/* SECTION 1: STORE INFORMATION */}
           {/* ========================================================================= */}
-          <div className="bg-brand-surface border border-brand-border/70 rounded-2xl p-6 sm:p-7 shadow-xs">
+          <div className="min-w-0 bg-brand-surface border border-brand-border/70 rounded-2xl p-4 sm:p-7 shadow-xs">
             <div className="flex items-center gap-2.5 pb-4 border-b border-brand-border/60 mb-6">
               <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center shrink-0">
                 <Store size={19} />
@@ -652,7 +653,7 @@ export default function AdminSettings() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+            <div className="grid min-w-0 grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
               {/* Store Name (Cols 1-7) */}
               <div className="md:col-span-7 space-y-5">
                 <Input
@@ -679,7 +680,7 @@ export default function AdminSettings() {
                   />
 
                   {/* Quick File Upload Option */}
-                  <div className="mt-2.5 flex items-center gap-3">
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2 sm:gap-3">
                     <input
                       type="file"
                       ref={logoFileInputRef}
@@ -714,7 +715,7 @@ export default function AdminSettings() {
               </div>
 
               {/* Logo Preview Card (Cols 8-12) */}
-              <div className="md:col-span-5 flex flex-col">
+              <div className="min-w-0 md:col-span-5 flex flex-col">
                 <span className="block text-xs font-semibold tracking-wider uppercase text-brand-charcoal mb-1.5">
                   Brand Logo Preview
                 </span>
@@ -799,7 +800,7 @@ export default function AdminSettings() {
           {/* ========================================================================= */}
           {/* SECTION 2: CONTACT DETAILS */}
           {/* ========================================================================= */}
-          <div className="bg-brand-surface border border-brand-border/70 rounded-2xl p-6 sm:p-7 shadow-xs">
+          <div className="min-w-0 bg-brand-surface border border-brand-border/70 rounded-2xl p-4 sm:p-7 shadow-xs">
             <div className="flex items-center gap-2.5 pb-4 border-b border-brand-border/60 mb-6">
               <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 flex items-center justify-center shrink-0">
                 <Mail size={19} />
@@ -848,7 +849,7 @@ export default function AdminSettings() {
           {/* ========================================================================= */}
           {/* SECTION 3: SHIPPING SETTINGS */}
           {/* ========================================================================= */}
-          <div className="bg-brand-surface border border-brand-border/70 rounded-2xl p-6 sm:p-7 shadow-xs">
+          <div className="min-w-0 bg-brand-surface border border-brand-border/70 rounded-2xl p-4 sm:p-7 shadow-xs">
             <div className="flex items-center gap-2.5 pb-4 border-b border-brand-border/60 mb-6">
               <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 flex items-center justify-center shrink-0">
                 <Truck size={19} />
@@ -896,7 +897,7 @@ export default function AdminSettings() {
               />
             </div>
 
-            <div className="mt-5 p-3.5 rounded-xl bg-brand-offwhite border border-brand-border/60 flex items-center gap-3 text-xs text-brand-muted">
+            <div className="mt-5 p-3.5 rounded-xl bg-brand-offwhite border border-brand-border/60 flex items-start sm:items-center gap-3 text-xs text-brand-muted">
               <Sparkles size={16} className="text-brand-accent shrink-0" />
               <span>
                 Active calculation rule: Orders under{' '}
@@ -919,7 +920,7 @@ export default function AdminSettings() {
           {/* ========================================================================= */}
           {/* SECTION 4: ORDER SETTINGS & LIFECYCLE */}
           {/* ========================================================================= */}
-          <div className="bg-brand-surface border border-brand-border/70 rounded-2xl p-6 sm:p-7 shadow-xs">
+          <div className="min-w-0 bg-brand-surface border border-brand-border/70 rounded-2xl p-4 sm:p-7 shadow-xs">
             <div className="flex items-center gap-2.5 pb-4 border-b border-brand-border/60 mb-6">
               <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center shrink-0">
                 <ShieldCheck size={19} />
@@ -936,7 +937,7 @@ export default function AdminSettings() {
 
             {/* Supported Order Statuses Display */}
             <div className="mb-6">
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-3">
                 <span className="text-xs font-semibold tracking-wider uppercase text-brand-charcoal">
                   Supported System Order Statuses (5 Lifecycle Stages)
                 </span>
@@ -1015,7 +1016,7 @@ export default function AdminSettings() {
           {/* ========================================================================= */}
           {/* 5. BOTTOM ACTIONS BAR */}
           {/* ========================================================================= */}
-          <div className="bg-brand-surface border border-brand-border/70 rounded-2xl p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="min-w-0 bg-brand-surface border border-brand-border/70 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-2">
               <Button
                 type="button"
@@ -1029,7 +1030,7 @@ export default function AdminSettings() {
               </Button>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:gap-3">
               <Button
                 type="button"
                 variant="outline"
@@ -1037,7 +1038,7 @@ export default function AdminSettings() {
                 onClick={handleDiscard}
                 disabled={!isDirty || isSaving}
                 icon={Undo2}
-                className="border-brand-border hover:bg-brand-cream/80 text-xs"
+                className="flex-1 justify-center border-brand-border hover:bg-brand-cream/80 text-xs sm:flex-none"
               >
                 Discard Edits
               </Button>
@@ -1049,7 +1050,7 @@ export default function AdminSettings() {
                 isLoading={isSaving}
                 disabled={isSaving}
                 icon={Save}
-                className="text-xs min-w-[150px]"
+                className="min-w-[150px] flex-1 justify-center text-xs sm:flex-none"
               >
                 Save Changes
               </Button>

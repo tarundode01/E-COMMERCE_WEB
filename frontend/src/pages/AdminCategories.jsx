@@ -639,7 +639,7 @@ export default function AdminCategories() {
         {/* ========================================================================= */}
         <div className="bg-brand-surface border border-brand-border/70 rounded-xl shadow-xs overflow-hidden text-left">
           {/* Readout Header */}
-          <div className="p-4 sm:px-6 py-3.5 border-b border-brand-border/60 flex items-center justify-between text-xs text-brand-muted">
+          <div className="p-4 sm:px-6 py-3.5 border-b border-brand-border/60 flex flex-col gap-2 text-xs text-brand-muted sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
               <span>
                 Showing <strong className="text-brand-black font-semibold">{filteredCategories.length}</strong> of{' '}
@@ -669,7 +669,7 @@ export default function AdminCategories() {
           </div>
 
           {/* Responsive Table */}
-          <div className="overflow-x-auto">
+          <div className="hidden 2xl:block overflow-x-auto">
             <table className="w-full text-left text-xs whitespace-nowrap">
               <thead className="bg-brand-offwhite/80 border-b border-brand-border/60 text-[11px] uppercase tracking-wider text-brand-muted font-semibold">
                 <tr>
@@ -905,6 +905,123 @@ export default function AdminCategories() {
                 )}
               </tbody>
             </table>
+          </div>
+
+          {/* Category cards keep taxonomy details and controls readable on compact screens. */}
+          <div className="2xl:hidden divide-y divide-brand-border/60">
+            {isLoading && categoriesList.length === 0 ? (
+              <div className="p-4 space-y-3">
+                {[...Array(4)].map((_, i) => (
+                  <div key={i} className="rounded-2xl border border-brand-border/60 p-4 flex items-center gap-3">
+                    <Shimmer className="h-12 w-12 shrink-0 rounded-xl" />
+                    <div className="min-w-0 flex-1 space-y-2"><Shimmer className="h-3.5 w-36 max-w-full rounded" /><Shimmer className="h-3 w-24 rounded" /></div>
+                  </div>
+                ))}
+              </div>
+            ) : filteredCategories.length === 0 ? (
+              <div className="px-4 py-10 text-center text-brand-muted">
+                <Layers size={34} className="mx-auto mb-2 text-brand-border" />
+                <p className="text-sm font-semibold text-brand-charcoal">
+                  {categoriesList.length === 0 ? 'No categories found in MongoDB.' : 'No categories match your filters.'}
+                </p>
+                <p className="mx-auto mt-1 max-w-sm text-xs">
+                  {categoriesList.length === 0
+                    ? 'Create a category to organize products in your catalog.'
+                    : 'Try changing your search or status filter.'}
+                </p>
+                <Button variant="primary" size="sm" icon={Plus} onClick={handleOpenAddModal} className="mt-4 text-xs !bg-brand-black text-white">
+                  Add Category
+                </Button>
+              </div>
+            ) : (
+              filteredCategories.map((category) => {
+                const targetId = category.id || category._id;
+                const isCategoryActive = category.status === 'active' || (category.status !== 'inactive' && category.isActive !== false);
+                const isToggling = togglingCategoryId === targetId;
+                const slug = category.slug || category.name.toLowerCase().replace(/\s+/g, '-');
+
+                return (
+                  <article key={targetId} className="p-3.5 sm:p-4">
+                    <div className="rounded-2xl border border-brand-border/70 bg-gradient-to-br from-brand-surface to-brand-offwhite/70 p-3.5 shadow-2xs sm:p-4">
+                      <div className="flex min-w-0 items-start gap-3">
+                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-brand-border/70 bg-brand-cream/50 sm:h-16 sm:w-16">
+                          {category.image ? (
+                            <img
+                              src={category.image}
+                              alt={category.name}
+                              className="h-full w-full object-cover"
+                              onError={(e) => { e.target.src = watchImg; }}
+                            />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center bg-brand-offwhite text-brand-muted"><ImageIcon size={18} /></div>
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <h3 className="break-words font-serif text-sm font-bold text-brand-black sm:text-base">{category.name}</h3>
+                              <p className="mt-0.5 font-mono text-[10px] text-brand-muted">ID: {targetId.slice(-6)}</p>
+                            </div>
+                            <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold ${isCategoryActive ? 'bg-emerald-50 text-emerald-900 border-emerald-300' : 'bg-neutral-100 text-neutral-700 border-neutral-300'}`}>
+                              <span className={`h-1.5 w-1.5 rounded-full ${isCategoryActive ? 'bg-emerald-600' : 'bg-neutral-500'}`} />
+                              {isCategoryActive ? 'Active' : 'Inactive'}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 grid grid-cols-2 gap-3 border-t border-brand-border/60 pt-3">
+                        <div className="min-w-0">
+                          <p className="text-[9px] font-semibold uppercase tracking-wider text-brand-muted">URL Slug</p>
+                          <p className="mt-0.5 break-all font-mono text-[10px] text-brand-charcoal">{slug}</p>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-[9px] font-semibold uppercase tracking-wider text-brand-muted">Bound Products</p>
+                          <span className={`mt-0.5 inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold ${category.productCount > 0 ? 'bg-brand-cream/80 text-brand-black border border-brand-border' : 'bg-neutral-50 text-neutral-500 border border-neutral-200'}`}>
+                            <PackageCheck size={11} /> {category.productCount || 0}
+                          </span>
+                        </div>
+                      </div>
+
+                      <p className="mt-3 break-words text-xs leading-relaxed text-brand-muted">
+                        {category.description || <span className="italic text-brand-subtle">No description</span>}
+                      </p>
+
+                      <div className="mt-3 grid grid-cols-3 gap-2 border-t border-brand-border/60 pt-3">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleStatus(category)}
+                          disabled={isToggling || !isAdmin}
+                          className={`inline-flex min-h-10 items-center justify-center gap-1 rounded-xl border px-2 py-2 text-[10px] font-semibold transition-colors disabled:opacity-50 ${isCategoryActive ? 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100' : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'}`}
+                          aria-label={`${isCategoryActive ? 'Deactivate' : 'Activate'} ${category.name}`}
+                        >
+                          {isToggling ? <Loader2 size={13} className="animate-spin" /> : <Power size={13} />}
+                          <span>{isCategoryActive ? 'Hide' : 'Activate'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleOpenEditModal(category)}
+                          disabled={!isAdmin}
+                          className="inline-flex min-h-10 items-center justify-center gap-1 rounded-xl border border-brand-border bg-brand-surface px-2 py-2 text-[10px] font-semibold text-brand-charcoal transition-colors hover:border-brand-accent disabled:opacity-50"
+                          aria-label={`Edit ${category.name}`}
+                        >
+                          <Pencil size={13} /> Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handlePromptDelete(category)}
+                          disabled={!isAdmin}
+                          className="inline-flex min-h-10 items-center justify-center gap-1 rounded-xl border border-rose-200 bg-rose-50/70 px-2 py-2 text-[10px] font-semibold text-rose-700 transition-colors hover:bg-rose-100 disabled:opacity-50"
+                          aria-label={`Delete ${category.name}`}
+                        >
+                          <Trash2 size={13} /> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })
+            )}
           </div>
         </div>
 

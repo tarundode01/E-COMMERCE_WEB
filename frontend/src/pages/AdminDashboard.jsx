@@ -797,7 +797,7 @@ export default function AdminDashboard() {
         {/* ========================================================================= */}
         {/* 2. DYNAMIC SUMMARY KPI CARDS */}
         {/* ========================================================================= */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-5">
           {kpiStats.map((stat, index) => {
             const Icon = stat.icon;
             const CardWrapper = stat.link ? Link : 'div';
@@ -806,32 +806,32 @@ export default function AdminDashboard() {
               <CardWrapper
                 key={index}
                 {...wrapperProps}
-                className={`bg-brand-surface border border-brand-border/70 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md transition-all text-left flex flex-col justify-between ${
+                className={`min-w-0 bg-brand-surface border border-brand-border/70 rounded-2xl p-3 sm:p-5 shadow-xs hover:shadow-md transition-all text-left flex flex-col justify-between ${
                   stat.link ? 'hover:border-brand-accent/50 group cursor-pointer block' : ''
                 }`}
               >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-muted">
+                <div className="flex items-start justify-between gap-1.5 mb-3">
+                  <span className="min-w-0 break-words text-[9px] sm:text-[11px] leading-tight font-bold uppercase tracking-wider text-brand-muted">
                     {stat.title}
                   </span>
-                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center border ${stat.accent}`}>
-                    <Icon size={18} />
+                  <div className={`w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl flex items-center justify-center border ${stat.accent}`}>
+                    <Icon size={16} />
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="font-serif text-2xl sm:text-3xl font-black text-brand-black tracking-tight mb-2">
+                  <h3 className="break-words font-serif text-xl sm:text-3xl font-black text-brand-black tracking-tight mb-2">
                     {isLoading ? (
                       <Shimmer className="inline-block w-24 h-7 rounded-md" />
                     ) : (
                       stat.value
                     )}
                   </h3>
-                  <div className="flex items-center gap-1.5 text-xs">
-                    <span className={`flex items-center font-bold px-1.5 py-0.5 rounded border text-[10px] ${stat.badgeClass}`}>
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                    <span className={`max-w-full break-words font-bold px-1.5 py-0.5 rounded border text-[9px] sm:text-[10px] leading-tight ${stat.badgeClass}`}>
                       {stat.change}
                     </span>
-                    <span className="text-brand-muted text-[10px] truncate">{stat.period}</span>
+                    <span className="min-w-0 break-words text-brand-muted text-[9px] sm:text-[10px] leading-tight">{stat.period}</span>
                   </div>
                 </div>
               </CardWrapper>
@@ -1282,14 +1282,14 @@ export default function AdminDashboard() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex w-full items-center gap-3 sm:w-auto">
               {/* Status Filter */}
               <div className="flex items-center gap-2">
                 <span className="text-xs text-brand-muted font-medium">Status:</span>
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="bg-brand-offwhite border border-brand-border text-xs px-2.5 py-1.5 rounded-lg cursor-pointer focus:outline-none"
+                  className="min-w-0 max-w-full bg-brand-offwhite border border-brand-border text-xs px-2.5 py-1.5 rounded-lg cursor-pointer focus:outline-none"
                 >
                   <option value="All">All Orders ({orders.length})</option>
                   <option value="Confirmed">Confirmed</option>
@@ -1303,7 +1303,7 @@ export default function AdminDashboard() {
           </div>
 
           {/* Table Container */}
-          <div className="overflow-x-auto">
+          <div className="hidden 2xl:block overflow-x-auto">
             <table className="w-full text-left text-xs whitespace-nowrap">
               <thead className="bg-brand-offwhite/80 border-b border-brand-border/60 text-[11px] uppercase tracking-wider text-brand-muted font-semibold">
                 <tr>
@@ -1475,8 +1475,116 @@ export default function AdminDashboard() {
             </table>
           </div>
 
+          {/* Responsive acquisition cards for mobile, tablet, and compact laptop layouts. */}
+          <div className="2xl:hidden divide-y divide-brand-border/60">
+            {isLoading ? (
+              <div className="p-4 sm:p-5 space-y-3">
+                {[...Array(4)].map((_, i) => (
+                  <div key={i} className="rounded-2xl border border-brand-border/60 p-4 space-y-3">
+                    <div className="flex items-center gap-3">
+                      <Shimmer className="w-10 h-10 rounded-full" />
+                      <div className="flex-1 space-y-2"><Shimmer className="h-3.5 w-32 rounded" /><Shimmer className="h-3 w-44 max-w-full rounded" /></div>
+                    </div>
+                    <Shimmer className="h-12 w-full rounded-xl" />
+                  </div>
+                ))}
+              </div>
+            ) : filteredRecentOrders.length === 0 ? (
+              <div className="px-4 py-10 text-center text-brand-muted">
+                <ShoppingBag size={28} className="mx-auto mb-2 text-brand-border" />
+                <p className="font-semibold text-brand-charcoal text-sm">No orders found.</p>
+                <p className="text-xs mt-1">
+                  {orders.length === 0
+                    ? 'No customer orders have been placed in the database yet.'
+                    : 'Try changing your status filter or search query.'}
+                </p>
+              </div>
+            ) : (
+              filteredRecentOrders.map((order) => {
+                const orderId = order._id || order.id || 'N/A';
+                const customerName = order.deliveryAddress?.fullName || order.customer?.name || 'Valued Client';
+                const customerEmail = order.deliveryAddress?.email || order.customer?.email || '';
+                const firstProduct = order.products?.[0];
+                const storeName = firstProduct?.storeName || firstProduct?.store?.name || (order.stores && order.stores[0]?.name) || 'Patel Optical';
+                const status = order.orderStatus || order.status || 'Pending';
+                const statusStyle = STATUS_CONFIG[status]?.badge || STATUS_CONFIG.Pending.badge;
+                const initials = customerName.split(' ').map((n) => n[0]).slice(0, 2).join('').toUpperCase() || 'VC';
+                const date = order.createdAt
+                  ? new Date(order.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+                  : 'Recent';
+
+                return (
+                  <article key={orderId} className="p-4 sm:p-5">
+                    <div className="rounded-2xl border border-brand-border/70 bg-gradient-to-br from-brand-surface to-brand-offwhite/70 p-4 shadow-2xs sm:p-5">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-cream border border-brand-border text-brand-charcoal text-xs font-bold">
+                            {initials}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold text-brand-black">{customerName}</p>
+                            <p className="break-all text-[11px] text-brand-muted">{customerEmail || 'No email provided'}</p>
+                          </div>
+                        </div>
+                        <span className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold ${statusStyle}`}>
+                          {status}
+                        </span>
+                      </div>
+
+                      <div className="mt-4 flex min-w-0 items-center gap-3 rounded-xl border border-brand-border/50 bg-brand-surface/80 p-3">
+                        {firstProduct?.image ? (
+                          <img
+                            src={formatImageUrl(firstProduct.image)}
+                            alt={firstProduct.name || 'Purchased item'}
+                            className="h-11 w-11 shrink-0 rounded-lg border border-brand-border object-cover"
+                            onError={(e) => { e.target.style.display = 'none'; }}
+                          />
+                        ) : (
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-cream text-brand-accent"><Package size={18} /></div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-xs font-semibold text-brand-black">{firstProduct?.name || 'Luxury Acquisition'}</p>
+                          <p className="mt-0.5 flex items-center gap-1 truncate text-[10px] text-brand-muted">
+                            <Store size={11} className="shrink-0 text-amber-600" /> {storeName}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 border-t border-brand-border/60 pt-3">
+                        <div className="min-w-0">
+                          <p className="text-[9px] font-semibold uppercase tracking-wider text-brand-muted">Order ID</p>
+                          <p className="truncate font-mono text-xs font-bold text-brand-black">#{orderId.slice(-8)}</p>
+                        </div>
+                        <div className="min-w-0 text-right">
+                          <p className="text-[9px] font-semibold uppercase tracking-wider text-brand-muted">Total</p>
+                          <p className="truncate font-serif text-sm font-bold text-brand-black">₹{Number(order.totalAmount || 0).toLocaleString('en-IN')}</p>
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[9px] font-semibold uppercase tracking-wider text-brand-muted">Date</p>
+                          <p className="truncate text-xs text-brand-charcoal">{date}</p>
+                        </div>
+                        <div className="min-w-0 text-right">
+                          <p className="text-[9px] font-semibold uppercase tracking-wider text-brand-muted">Payment</p>
+                          <p className="truncate text-xs capitalize text-brand-charcoal">{order.paymentMethod || 'Online'}</p>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => handleOpenOrderModal(order)}
+                        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brand-border bg-brand-surface px-3 py-2.5 text-xs font-semibold text-brand-charcoal transition-colors hover:border-brand-accent hover:bg-brand-cream/50 focus:outline-none focus:ring-2 focus:ring-brand-accent/40"
+                      >
+                        <Eye size={14} /> View Order Details
+                      </button>
+                    </div>
+                  </article>
+                );
+              })
+            )}
+          </div>
+
           {/* Table Footer */}
-          <div className="p-4 bg-brand-offwhite/40 border-t border-brand-border/60 flex items-center justify-between text-xs text-brand-muted">
+          <div className="p-4 bg-brand-offwhite/40 border-t border-brand-border/60 flex flex-col gap-2 text-xs text-brand-muted sm:flex-row sm:items-center sm:justify-between">
             <span>Showing {filteredRecentOrders.length} of {orders.length} transactions</span>
             <Link
               to="/admin/orders"

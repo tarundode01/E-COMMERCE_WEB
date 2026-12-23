@@ -31,7 +31,7 @@ import AdminLayout from '../components/AdminLayout';
 import Button from '../components/Button';
 import Badge from '../components/Badge';
 import Input from '../components/Input';
-import { TableSkeleton } from '../components/ShimmerLoader';
+import { Shimmer, TableSkeleton } from '../components/ShimmerLoader';
 import { adminVendorService } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { formatImageUrl } from '../utils/imageUrl';
@@ -209,6 +209,7 @@ export default function AdminVendors() {
       activePage="vendors"
       title="Merchant Applications & Store Audits"
       subtitle="Review incoming vendor dossiers, approve onboarding requests, and monitor multi-vendor sales revenue."
+      stackActionsOnSmallScreens
       actions={
         <Button
           variant="outline"
@@ -249,23 +250,23 @@ export default function AdminVendors() {
         {/* ========================================================================= */}
         {/* 1. EXECUTIVE KPI SUMMARY METRICS */}
         {/* ========================================================================= */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {/* Total Marketplace GMV */}
-          <div className="bg-brand-surface border border-brand-border/70 rounded-2xl p-4 sm:p-5 shadow-xs relative overflow-hidden group">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+          <div className="min-w-0 bg-brand-surface border border-brand-border/70 rounded-2xl p-3 sm:p-5 shadow-xs relative overflow-hidden group">
+            <div className="flex items-start justify-between gap-1.5">
+              <span className="min-w-0 break-words text-[9px] sm:text-[11px] leading-tight font-bold uppercase tracking-wider text-amber-700">
                 Total Vendor Sales (GMV)
               </span>
-              <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
                 <TrendingUp size={16} />
               </div>
             </div>
-            <div className="mt-3 flex items-baseline gap-1.5">
-              <span className="text-2xl sm:text-3xl font-serif font-black text-brand-black">
+            <div className="mt-3 flex flex-wrap items-baseline gap-1.5">
+              <span className="break-words text-xl sm:text-3xl font-serif font-black text-brand-black">
                 ₹{Number(summary.totalMarketplaceSales || 0).toLocaleString('en-IN')}
               </span>
             </div>
-            <p className="text-[10px] text-neutral-400 mt-1">Gross merchandise volume across all vendors</p>
+            <p className="break-words text-[9px] sm:text-[10px] leading-tight text-neutral-400 mt-1">Gross merchandise volume across all vendors</p>
           </div>
 
           {/* Pending Approval Requests */}
@@ -273,21 +274,21 @@ export default function AdminVendors() {
             onClick={() => setStatusFilter('pending')}
             className="bg-brand-surface border border-brand-border/70 rounded-2xl p-4 sm:p-5 shadow-xs relative overflow-hidden cursor-pointer hover:border-amber-400/80 transition-colors group"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-600">
+            <div className="flex items-start justify-between gap-1.5">
+              <span className="min-w-0 break-words text-[9px] sm:text-[11px] leading-tight font-bold uppercase tracking-wider text-amber-600">
                 Pending Approvals
               </span>
-              <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
                 <Clock size={16} className={counts.pending > 0 ? 'animate-pulse' : ''} />
               </div>
             </div>
-            <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-2xl sm:text-3xl font-serif font-black text-amber-700">
+            <div className="mt-3 flex flex-wrap items-baseline gap-2">
+              <span className="break-words text-xl sm:text-3xl font-serif font-black text-amber-700">
                 {counts.pending}
               </span>
-              <span className="text-[11px] font-semibold text-amber-600">awaiting review</span>
+              <span className="break-words text-[9px] sm:text-[11px] leading-tight font-semibold text-amber-600">awaiting review</span>
             </div>
-            <p className="text-[10px] text-neutral-400 mt-1">Requires administrative activation</p>
+            <p className="break-words text-[9px] sm:text-[10px] leading-tight text-neutral-400 mt-1">Requires administrative activation</p>
           </div>
 
           {/* Approved Active Merchants */}
@@ -295,21 +296,21 @@ export default function AdminVendors() {
             onClick={() => setStatusFilter('approved')}
             className="bg-brand-surface border border-brand-border/70 rounded-2xl p-4 sm:p-5 shadow-xs relative overflow-hidden cursor-pointer hover:border-emerald-400/80 transition-colors group"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600">
+            <div className="flex items-start justify-between gap-1.5">
+              <span className="min-w-0 break-words text-[9px] sm:text-[11px] leading-tight font-bold uppercase tracking-wider text-emerald-600">
                 Active Merchants
               </span>
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
                 <ShieldCheck size={16} />
               </div>
             </div>
-            <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-2xl sm:text-3xl font-serif font-black text-emerald-700">
+            <div className="mt-3 flex flex-wrap items-baseline gap-2">
+              <span className="break-words text-xl sm:text-3xl font-serif font-black text-emerald-700">
                 {counts.approved}
               </span>
-              <span className="text-[11px] font-semibold text-emerald-600">live stores</span>
+              <span className="break-words text-[9px] sm:text-[11px] leading-tight font-semibold text-emerald-600">live stores</span>
             </div>
-            <p className="text-[10px] text-neutral-400 mt-1">Authorized to list products & fulfill orders</p>
+            <p className="break-words text-[9px] sm:text-[10px] leading-tight text-neutral-400 mt-1">Authorized to list products & fulfill orders</p>
           </div>
 
           {/* Total Registered Accounts */}
@@ -317,21 +318,21 @@ export default function AdminVendors() {
             onClick={() => setStatusFilter('all')}
             className="bg-brand-surface border border-brand-border/70 rounded-2xl p-4 sm:p-5 shadow-xs relative overflow-hidden cursor-pointer hover:border-neutral-400 transition-colors group"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
+            <div className="flex items-start justify-between gap-1.5">
+              <span className="min-w-0 break-words text-[9px] sm:text-[11px] leading-tight font-bold uppercase tracking-wider text-neutral-500">
                 Total Merchants
               </span>
-              <div className="w-8 h-8 rounded-xl bg-neutral-200/60 text-neutral-600 flex items-center justify-center">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-xl bg-neutral-200/60 text-neutral-600 flex items-center justify-center">
                 <Store size={16} />
               </div>
             </div>
-            <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-2xl sm:text-3xl font-serif font-black text-brand-black">
+            <div className="mt-3 flex flex-wrap items-baseline gap-2">
+              <span className="break-words text-xl sm:text-3xl font-serif font-black text-brand-black">
                 {counts.all}
               </span>
-              <span className="text-[11px] font-medium text-neutral-400">total records</span>
+              <span className="break-words text-[9px] sm:text-[11px] leading-tight font-medium text-neutral-400">total records</span>
             </div>
-            <p className="text-[10px] text-neutral-400 mt-1">Platform multi-tenant partner directory</p>
+            <p className="break-words text-[9px] sm:text-[10px] leading-tight text-neutral-400 mt-1">Platform multi-tenant partner directory</p>
           </div>
         </div>
 
@@ -348,7 +349,7 @@ export default function AdminVendors() {
         {/* ========================================================================= */}
         <div className="bg-brand-surface border border-brand-border/80 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
           {/* Status Filter Tabs */}
-          <div className="flex items-center gap-1.5 p-1 bg-brand-offwhite rounded-xl border border-brand-border/60 overflow-x-auto">
+          <div className="grid grid-cols-2 gap-1.5 p-1 bg-brand-offwhite rounded-xl border border-brand-border/60 sm:flex sm:flex-wrap md:items-center">
             {[
               { id: 'all', label: 'All Merchants', count: counts.all },
               { id: 'pending', label: 'Pending Review', count: counts.pending },
@@ -363,7 +364,7 @@ export default function AdminVendors() {
                   setStatusFilter(tab.id);
                   setPagination((prev) => ({ ...prev, page: 1 }));
                 }}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                className={`flex min-w-0 items-center justify-center gap-1 sm:gap-2 px-2 sm:px-3 py-1.5 rounded-lg text-[9px] sm:text-xs leading-tight text-center font-semibold transition-all whitespace-normal sm:whitespace-nowrap cursor-pointer ${
                   statusFilter === tab.id
                     ? 'bg-brand-black text-white shadow-xs'
                     : 'text-brand-charcoal hover:bg-brand-cream/60'
@@ -384,7 +385,7 @@ export default function AdminVendors() {
           </div>
 
           {/* Search Box */}
-          <div className="w-full md:w-80">
+          <div className="w-full min-w-0 md:w-80">
             <Input
               id="vendorSearch"
               placeholder="Search store name, vendor, tax ID, or email..."
@@ -408,7 +409,15 @@ export default function AdminVendors() {
                   Accessing Merchant Registry & Ledger...
                 </span>
               </div>
-              <TableSkeleton rows={5} cols={5} />
+              <div className="hidden 2xl:block"><TableSkeleton rows={5} cols={5} /></div>
+              <div className="2xl:hidden space-y-3">
+                {[...Array(4)].map((_, i) => (
+                  <div key={i} className="rounded-2xl border border-brand-border/60 bg-brand-surface p-4 flex items-center gap-3">
+                    <Shimmer className="h-11 w-11 shrink-0 rounded-xl" />
+                    <div className="min-w-0 flex-1 space-y-2"><Shimmer className="h-3.5 w-36 max-w-full rounded" /><Shimmer className="h-3 w-48 max-w-full rounded" /></div>
+                  </div>
+                ))}
+              </div>
             </div>
           ) : applications.length === 0 ? (
             <div className="p-14 text-center space-y-2">
@@ -421,7 +430,7 @@ export default function AdminVendors() {
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="hidden 2xl:block overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="bg-brand-offwhite text-brand-charcoal uppercase tracking-wider text-[10px] font-bold border-b border-brand-border/80">
                   <tr>
@@ -562,9 +571,97 @@ export default function AdminVendors() {
             </div>
           )}
 
+          {!isLoading && applications.length > 0 && (
+            <div className="2xl:hidden divide-y divide-brand-border/60">
+              {applications.map((app) => {
+                const appId = app.id || app._id;
+                const statusStyles = {
+                  pending: 'bg-amber-50 text-amber-900 border-amber-300',
+                  approved: 'bg-emerald-50 text-emerald-900 border-emerald-300',
+                  rejected: 'bg-rose-50 text-rose-900 border-rose-300',
+                  suspended: 'bg-neutral-100 text-neutral-800 border-neutral-300',
+                };
+                const statusLabel = {
+                  pending: 'Pending Review',
+                  approved: 'Approved Live',
+                  rejected: 'Rejected',
+                  suspended: 'Suspended',
+                };
+                const isPending = app.status === 'pending';
+
+                return (
+                  <article key={appId} className="p-3.5 sm:p-4">
+                    <div className="rounded-2xl border border-brand-border/70 bg-gradient-to-br from-brand-surface to-brand-offwhite/70 p-4 shadow-2xs">
+                      <div className="flex min-w-0 items-start gap-3">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-amber-500/20 bg-amber-500/10 text-xs font-bold text-amber-700">
+                          {app.logoUrl ? (
+                            <img src={formatImageUrl(app.logoUrl)} alt={`${app.name} logo`} className="h-full w-full object-cover" onError={(e) => { e.target.style.display = 'none'; }} />
+                          ) : (app.name ? app.name.charAt(0).toUpperCase() : 'S')}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <h3 className="break-words font-serif text-sm font-bold text-brand-black">{app.name || 'Artisanal Store'}</h3>
+                              <p className="mt-0.5 break-all font-mono text-[10px] text-neutral-400">/store/{app.slug}</p>
+                            </div>
+                            <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[9px] font-bold ${statusStyles[app.status] || statusStyles.pending}`}>
+                              <span className={`h-1.5 w-1.5 rounded-full ${app.status === 'approved' ? 'bg-emerald-600' : app.status === 'rejected' ? 'bg-rose-600' : app.status === 'suspended' ? 'bg-neutral-500' : 'bg-amber-600 animate-pulse'}`} />
+                              {statusLabel[app.status] || app.status}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 space-y-1.5 border-t border-brand-border/60 pt-3">
+                        <p className="text-xs font-semibold text-brand-black">{app.vendor?.name || 'Artisanal Merchant'}</p>
+                        {app.vendor?.email && <p className="break-all text-[11px] text-brand-muted">{app.vendor.email}</p>}
+                        {app.vendor?.mobile && <p className="text-[10px] font-mono text-neutral-400">+91 {app.vendor.mobile}</p>}
+                      </div>
+
+                      <div className="mt-3 grid grid-cols-3 gap-2 border-t border-brand-border/60 pt-3 text-center">
+                        <div className="min-w-0">
+                          <p className="text-[8px] font-semibold uppercase tracking-wide text-brand-muted">Sales</p>
+                          <p className="mt-0.5 break-words font-mono text-[11px] font-bold text-brand-black">₹{Number(app.totalSales || 0).toLocaleString('en-IN')}</p>
+                        </div>
+                        <div className="min-w-0 border-x border-brand-border/60 px-1">
+                          <p className="text-[8px] font-semibold uppercase tracking-wide text-brand-muted">Orders</p>
+                          <p className="mt-0.5 text-xs font-bold text-brand-black">{app.totalOrders || 0}</p>
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[8px] font-semibold uppercase tracking-wide text-brand-muted">Products</p>
+                          <p className="mt-0.5 text-xs font-bold text-brand-black">{app.productsCount || 0}</p>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {isPending && (
+                          <button
+                            type="button"
+                            onClick={() => handleUpdateStatus(appId, 'approved')}
+                            disabled={isActionLoading}
+                            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-emerald-700 disabled:opacity-50"
+                          >
+                            <Check size={14} /> Approve
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleOpenReview(app)}
+                          className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-brand-border bg-brand-surface px-3 py-2 text-xs font-semibold text-brand-charcoal transition-colors hover:bg-brand-cream/60 ${isPending ? '' : 'sm:col-span-2'}`}
+                        >
+                          <Eye size={14} /> Review Dossier
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+
           {/* Pagination Controls */}
           {pagination.totalPages > 1 && (
-            <div className="p-4 border-t border-brand-border/60 flex items-center justify-between text-xs text-brand-muted">
+            <div className="p-4 border-t border-brand-border/60 flex flex-col items-center justify-between gap-3 text-center text-xs text-brand-muted sm:flex-row sm:text-left">
               <span>
                 Page {pagination.page} of {pagination.totalPages} ({pagination.totalCount} total merchants)
               </span>
@@ -636,7 +733,7 @@ export default function AdminVendors() {
               )}
 
               {/* Commercial Sales Ledger Summary */}
-              <div className="grid grid-cols-3 gap-3 text-xs">
+              <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-3">
                 <div className="p-3.5 rounded-2xl bg-amber-50/60 border border-amber-200/80">
                   <span className="text-[10px] uppercase font-bold text-amber-800 block">
                     Gross Sales Revenue
@@ -657,7 +754,7 @@ export default function AdminVendors() {
                   <p className="text-[10px] text-neutral-400 mt-0.5">Customer orders</p>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-brand-offwhite border border-brand-border/60">
+                <div className="col-span-2 p-3.5 rounded-2xl bg-brand-offwhite border border-brand-border/60 sm:col-span-1">
                   <span className="text-[10px] uppercase font-bold text-neutral-400 block">
                     Active Catalog
                   </span>

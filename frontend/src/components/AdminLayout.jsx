@@ -35,6 +35,7 @@ export default function AdminLayout({
   title = 'Executive Dashboard',
   subtitle = 'Live eCommerce Performance & Management Suite',
   actions,
+  stackActionsOnSmallScreens = false,
   children
 }) {
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
@@ -363,7 +364,7 @@ export default function AdminLayout({
       {/* ========================================================================= */}
       <div className="lg:pl-64 flex flex-col min-h-screen min-w-0 transition-all duration-300">
         {/* Top Navigation Bar - Ultra-Luxurious SaaS Header */}
-        <header className="relative h-20 sm:h-22 bg-brand-surface/90 backdrop-blur-xl border-b border-brand-border/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-[0_4px_28px_-6px_rgba(17,17,17,0.04)] transition-all">
+        <header className={`relative ${stackActionsOnSmallScreens ? 'h-auto min-h-20 py-3 flex-wrap gap-y-2 xl:h-22 xl:flex-nowrap xl:py-0' : 'h-20 sm:h-22'} bg-brand-surface/90 backdrop-blur-xl border-b border-brand-border/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-[0_4px_28px_-6px_rgba(17,17,17,0.04)] transition-all`}>
           {/* Subtle Top Ambient Specular Light */}
           <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none" />
 
@@ -371,7 +372,7 @@ export default function AdminLayout({
           <div className="absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-transparent via-brand-accent/50 to-transparent pointer-events-none" />
 
           {/* Left: Mobile Sidebar Toggle & Page Title */}
-          <div className="flex items-center gap-3.5 min-w-0">
+          <div className={`flex items-center gap-3.5 min-w-0 ${stackActionsOnSmallScreens ? 'w-full xl:w-auto' : ''}`}>
             {/* Mobile Hamburger Toggle Button */}
             <button
               type="button"
@@ -430,7 +431,7 @@ export default function AdminLayout({
           </div>
 
           {/* Right Action Bar */}
-          <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+          <div className={`flex items-center gap-2.5 sm:gap-3.5 shrink-0 ${stackActionsOnSmallScreens ? 'w-full justify-between xl:w-auto xl:justify-end' : ''}`}>
             {actions}
 
             {/* Dark Mode Toggle Button */}

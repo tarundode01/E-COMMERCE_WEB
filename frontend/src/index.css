@@ -177,6 +177,12 @@ html.dark .bg-brand-offwhite {
   background-color: var(--color-brand-offwhite) !important;
 }
 
+/* Keep the storefront footer dark when the brand-black token flips for dark-mode text. */
+html.dark footer.bg-brand-black {
+  background-color: #0D0E14 !important;
+  color: #F8F9FA !important;
+}
+
 /* High-Legibility Typography in Dark Mode */
 html.dark .text-gray-900,
 html.dark .text-slate-900 {

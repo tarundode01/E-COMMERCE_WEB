@@ -727,45 +727,45 @@ export default function AdminOrders() {
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex items-center gap-3 w-full lg:w-auto">
                 {/* Vendor / Store Filter Dropdown */}
-                <div className="flex items-center gap-1.5 text-xs text-brand-muted font-medium">
-                  <Store size={14} className="text-amber-600" />
-                  <span>Vendor:</span>
-                </div>
-                <select
-                  value={storeFilter}
-                  onChange={(e) => setStoreFilter(e.target.value)}
-                  className="bg-brand-offwhite border border-brand-border text-xs font-semibold text-brand-black px-3 py-2 rounded-lg focus:outline-none focus:ring-1 focus:ring-brand-black cursor-pointer max-w-[190px]"
-                >
-                  <option value="All">All Vendors & Stores ({availableStores.length})</option>
-                  {availableStores.map((st) => (
-                    <option key={st} value={st}>
-                      {st}
-                    </option>
-                  ))}
-                </select>
+                <label className="flex min-w-0 items-center gap-2 text-xs text-brand-muted font-medium">
+                  <Store size={14} className="text-amber-600 shrink-0" />
+                  <span className="shrink-0">Vendor</span>
+                  <select
+                    value={storeFilter}
+                    onChange={(e) => setStoreFilter(e.target.value)}
+                    className="min-w-0 flex-1 bg-brand-offwhite border border-brand-border text-xs font-semibold text-brand-black px-3 py-2 rounded-lg focus:outline-none focus:ring-1 focus:ring-brand-black cursor-pointer"
+                  >
+                    <option value="All">All Vendors & Stores ({availableStores.length})</option>
+                    {availableStores.map((st) => (
+                      <option key={st} value={st}>
+                        {st}
+                      </option>
+                    ))}
+                  </select>
+                </label>
 
                 {/* Sort Dropdown */}
-                <div className="flex items-center gap-1.5 text-xs text-brand-muted font-medium">
-                  <SlidersHorizontal size={14} className="text-brand-accent" />
-                  <span>Sort:</span>
-                </div>
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-brand-offwhite border border-brand-border text-xs font-semibold text-brand-black px-3 py-2 rounded-lg focus:outline-none focus:ring-1 focus:ring-brand-black cursor-pointer"
-                >
-                  <option value="newest">Newest Orders First</option>
-                  <option value="oldest">Oldest Orders First</option>
-                  <option value="highest">Highest Total Amount</option>
-                  <option value="lowest">Lowest Total Amount</option>
-                </select>
+                <label className="flex min-w-0 items-center gap-2 text-xs text-brand-muted font-medium">
+                  <SlidersHorizontal size={14} className="text-brand-accent shrink-0" />
+                  <span className="shrink-0">Sort</span>
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value)}
+                    className="min-w-0 flex-1 bg-brand-offwhite border border-brand-border text-xs font-semibold text-brand-black px-3 py-2 rounded-lg focus:outline-none focus:ring-1 focus:ring-brand-black cursor-pointer"
+                  >
+                    <option value="newest">Newest Orders First</option>
+                    <option value="oldest">Oldest Orders First</option>
+                    <option value="highest">Highest Total Amount</option>
+                    <option value="lowest">Lowest Total Amount</option>
+                  </select>
+                </label>
               </div>
             </div>
 
             {/* Status Filter Tabs */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 border-t border-brand-border/50 text-xs">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 border-t border-brand-border/50 text-xs scrollbar-none touch-pan-x">
               {[
                 { id: 'All', label: 'All Orders', count: statusCounts.All },
                 { id: 'Pending', label: 'Pending', count: statusCounts.Pending },
@@ -778,7 +778,7 @@ export default function AdminOrders() {
                   key={tab.id}
                   type="button"
                   onClick={() => setStatusFilter(tab.id)}
-                  className={`px-3.5 py-1.5 rounded-lg font-semibold tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+                  className={`px-3.5 py-1.5 rounded-lg font-semibold tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5 shrink-0 ${
                     statusFilter === tab.id
                       ? 'bg-brand-black text-white shadow-xs'
                       : 'bg-brand-offwhite text-brand-charcoal border border-brand-border hover:bg-brand-cream/60'
@@ -843,7 +843,7 @@ export default function AdminOrders() {
           ) : (
             /* Populated Orders Table with Quick Status Transition Dropdowns */
             <div className="bg-brand-surface border border-brand-border/70 rounded-2xl shadow-xs overflow-hidden">
-              <div className="overflow-x-auto">
+              <div className="hidden lg:block overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs sm:text-sm">
                   <thead>
                     <tr className="bg-brand-offwhite/80 border-b border-brand-border/70 text-[11px] uppercase tracking-wider font-semibold text-brand-muted">
@@ -1016,13 +1016,96 @@ export default function AdminOrders() {
                 </table>
               </div>
 
+              {/* Compact order cards keep every key detail visible on phones and tablets. */}
+              <div className="lg:hidden divide-y divide-brand-border/60">
+                {filteredOrders.map((order) => {
+                  const dateStr = new Date(order.date).toLocaleDateString('en-US', {
+                    month: 'short', day: 'numeric', year: 'numeric',
+                  });
+
+                  return (
+                    <article key={order.id} className="p-4 sm:p-5 space-y-4">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div className="w-10 h-10 rounded-xl bg-brand-offwhite border border-brand-border flex items-center justify-center text-brand-accent shrink-0">
+                            <ShoppingBag size={17} />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-mono text-xs font-bold text-brand-black truncate">Order #{order.id.slice(-8)}</p>
+                            <p className="text-[11px] text-brand-muted mt-0.5">{dateStr} · {order.items.length} {order.items.length === 1 ? 'item' : 'items'}</p>
+                          </div>
+                        </div>
+                        <OrderStatusBadge status={order.status} />
+                      </div>
+
+                      <div className="rounded-xl bg-brand-offwhite/70 border border-brand-border/60 p-3">
+                        <p className="text-sm font-semibold text-brand-black truncate">{order.customerName}</p>
+                        <p className="text-xs text-brand-muted break-all mt-0.5">{order.customerEmail}</p>
+                        {order.customerPhone && <p className="text-xs text-brand-muted font-mono mt-0.5">+91 {order.customerPhone}</p>}
+                      </div>
+
+                      <div className="space-y-2">
+                        {order.items.slice(0, 2).map((it, idx) => (
+                          <div key={idx} className="flex items-center gap-2.5 min-w-0">
+                            <img
+                              src={formatImageUrl(it.image)}
+                              alt={it.name}
+                              className="w-10 h-10 rounded-lg object-cover bg-brand-offwhite border border-brand-border shrink-0"
+                              onError={(e) => { e.target.style.display = 'none'; }}
+                            />
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs font-semibold text-brand-black truncate">{it.name} <span className="text-brand-muted font-normal">×{it.quantity}</span></p>
+                              <p className="text-[10px] text-brand-muted truncate">{it.storeName || 'Premium Store'}{it.vendorName ? ` · ${it.vendorName}` : ''}</p>
+                            </div>
+                          </div>
+                        ))}
+                        {order.items.length > 2 && <p className="text-[10px] text-brand-muted pl-1">+{order.items.length - 2} more items</p>}
+                      </div>
+
+                      <div className="flex items-center justify-between gap-3 border-t border-brand-border/60 pt-3">
+                        <div>
+                          <p className="text-[10px] uppercase tracking-wider text-brand-muted">Order total</p>
+                          <p className="font-serif font-bold text-brand-black">₹{Number(order.total || 0).toLocaleString('en-IN')}</p>
+                        </div>
+                        <div className="text-right min-w-0">
+                          <p className="text-[10px] uppercase tracking-wider text-brand-muted">Payment</p>
+                          <p className="text-xs font-medium text-brand-charcoal truncate">{order.paymentMethod}</p>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <select
+                          value={order.status}
+                          onChange={(e) => handleOpenConfirmDialog(order, e.target.value)}
+                          aria-label={`Update order ${order.id.slice(-8)} status`}
+                          className="w-full min-w-0 bg-brand-surface border border-brand-border text-xs font-semibold text-brand-black px-3 py-2.5 rounded-xl focus:outline-none focus:ring-1 focus:ring-brand-accent cursor-pointer"
+                        >
+                          {(ALLOWED_STATUS_TRANSITIONS[order.status] || VALID_ORDER_STATUSES).map((st) => (
+                            <option key={st} value={st}>{st}{st === order.status ? ' (Current)' : ''}</option>
+                          ))}
+                        </select>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handleOpenDetails(order)}
+                          icon={Eye}
+                          className="w-full justify-center hover:border-brand-black"
+                        >
+                          View Order Details
+                        </Button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
               {/* Table Footer */}
-              <div className="p-4 bg-brand-offwhite/40 border-t border-brand-border/60 flex items-center justify-between text-xs text-brand-muted">
+              <div className="p-4 bg-brand-offwhite/40 border-t border-brand-border/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-xs text-brand-muted">
                 <span>
                   Showing <strong>{filteredOrders.length}</strong> of{' '}
                   <strong>{ordersList.length}</strong> live catalog orders
                 </span>
-                <span>PATCH /api/admin/orders/:id/status Connected</span>
+                <span className="hidden sm:inline">PATCH /api/admin/orders/:id/status Connected</span>
               </div>
             </div>
           )}

@@ -378,7 +378,7 @@ export default function AdminAnalytics() {
           {/* ========================================================================= */}
           <div className="bg-brand-surface border border-brand-border/70 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
             {/* Presets Toolbar */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 text-xs">
+            <div className="flex flex-wrap items-center gap-1.5 pb-1 md:pb-0 text-xs">
               <span className="text-brand-muted font-semibold uppercase tracking-wider text-[11px] mr-1 flex items-center gap-1 shrink-0">
                 <Calendar size={13} className="text-brand-accent" />
                 <span>Period:</span>
@@ -482,22 +482,22 @@ export default function AdminAnalytics() {
           ) : (
             <>
               {/* Summary Cards Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 text-left">
+              <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-6 text-left">
                 {/* 1. Total Revenue Card */}
-                <div className="bg-brand-surface border border-brand-border/70 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-muted">
+                <div className="min-w-0 bg-brand-surface border border-brand-border/70 rounded-2xl p-3 sm:p-6 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
+                  <div className="flex items-start justify-between gap-1.5 mb-3">
+                    <span className="min-w-0 break-words text-[9px] sm:text-[11px] leading-tight font-semibold uppercase tracking-wider text-brand-muted">
                       Total Revenue
                     </span>
-                    <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center">
-                      <DollarSign size={18} />
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center">
+                      <DollarSign size={16} />
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-serif text-3xl font-bold text-brand-black tracking-tight mb-1">
+                    <h3 className="break-words font-serif text-xl sm:text-3xl font-bold text-brand-black tracking-tight mb-1">
                       {formatCurrency(summary.totalRevenue)}
                     </h3>
-                    <div className="flex items-center gap-1 text-[11px] text-emerald-700 font-semibold">
+                    <div className="flex items-start gap-1 text-[9px] sm:text-[11px] leading-tight text-emerald-700 font-semibold">
                       <TrendingUp size={12} />
                       <span>{summary.revenueOrdersCount || 0} recognized revenue orders</span>
                     </div>
@@ -505,60 +505,60 @@ export default function AdminAnalytics() {
                 </div>
 
                 {/* 2. Total Orders Card */}
-                <div className="bg-brand-surface border border-brand-border/70 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-muted">
+                <div className="min-w-0 bg-brand-surface border border-brand-border/70 rounded-2xl p-3 sm:p-6 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
+                  <div className="flex items-start justify-between gap-1.5 mb-3">
+                    <span className="min-w-0 break-words text-[9px] sm:text-[11px] leading-tight font-semibold uppercase tracking-wider text-brand-muted">
                       Total Orders
                     </span>
-                    <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 flex items-center justify-center">
-                      <ShoppingBag size={18} />
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 flex items-center justify-center">
+                      <ShoppingBag size={16} />
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-serif text-3xl font-bold text-brand-black tracking-tight mb-1">
+                    <h3 className="break-words font-serif text-xl sm:text-3xl font-bold text-brand-black tracking-tight mb-1">
                       {Number(summary.totalOrders || 0).toLocaleString()}
                     </h3>
-                    <p className="text-[11px] text-brand-muted">
+                    <p className="break-words text-[9px] sm:text-[11px] leading-tight text-brand-muted">
                       Across active boutique clientele
                     </p>
                   </div>
                 </div>
 
                 {/* 3. Average Order Value (AOV) Card */}
-                <div className="bg-brand-surface border border-brand-border/70 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-muted">
+                <div className="min-w-0 bg-brand-surface border border-brand-border/70 rounded-2xl p-3 sm:p-6 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
+                  <div className="flex items-start justify-between gap-1.5 mb-3">
+                    <span className="min-w-0 break-words text-[9px] sm:text-[11px] leading-tight font-semibold uppercase tracking-wider text-brand-muted">
                       Average Order Value
                     </span>
-                    <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 flex items-center justify-center">
-                      <BarChart3 size={18} />
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 flex items-center justify-center">
+                      <BarChart3 size={16} />
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-serif text-3xl font-bold text-brand-black tracking-tight mb-1">
+                    <h3 className="break-words font-serif text-xl sm:text-3xl font-bold text-brand-black tracking-tight mb-1">
                       {formatCurrency(summary.averageOrderValue)}
                     </h3>
-                    <p className="text-[11px] text-brand-muted">
+                    <p className="break-words text-[9px] sm:text-[11px] leading-tight text-brand-muted">
                       Per verified completed transaction
                     </p>
                   </div>
                 </div>
 
                 {/* 4. Delivered Orders Card */}
-                <div className="bg-brand-surface border border-brand-border/70 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-muted">
+                <div className="min-w-0 bg-brand-surface border border-brand-border/70 rounded-2xl p-3 sm:p-6 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
+                  <div className="flex items-start justify-between gap-1.5 mb-3">
+                    <span className="min-w-0 break-words text-[9px] sm:text-[11px] leading-tight font-semibold uppercase tracking-wider text-brand-muted">
                       Delivered Orders
                     </span>
-                    <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center">
-                      <CheckCircle2 size={18} />
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center">
+                      <CheckCircle2 size={16} />
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-serif text-3xl font-bold text-brand-black tracking-tight mb-1">
+                    <h3 className="break-words font-serif text-xl sm:text-3xl font-bold text-brand-black tracking-tight mb-1">
                       {Number(summary.deliveredOrders || 0).toLocaleString()}
                     </h3>
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800">
+                    <div className="flex items-start gap-1.5 text-[9px] sm:text-[11px] leading-tight font-semibold text-emerald-800">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
                       <span>{summary.deliveryRate || 0}% fulfillment rate</span>
                     </div>
